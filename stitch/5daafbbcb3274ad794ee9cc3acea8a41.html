@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris Supervisor - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-tertiary-fixed": "#2d1600",
+                            "secondary": "#ddb7ff",
+                            "surface-container-highest": "#323537",
+                            "on-background": "#e0e3e5",
+                            "primary-fixed": "#acedff",
+                            "surface-container-low": "#191c1e",
+                            "tertiary": "#ffb873",
+                            "surface-bright": "#363a3b",
+                            "surface-variant": "#323537",
+                            "on-primary-container": "#00424f",
+                            "on-surface-variant": "#bcc9cd",
+                            "surface-dim": "#101415",
+                            "background": "#101415",
+                            "secondary-fixed": "#f0dbff",
+                            "surface-container-lowest": "#0b0f10",
+                            "outline-variant": "#3d494c",
+                            "inverse-surface": "#e0e3e5",
+                            "on-secondary-fixed": "#2c0051",
+                            "on-secondary": "#490080",
+                            "on-primary-fixed": "#001f26",
+                            "on-tertiary": "#4b2800",
+                            "on-tertiary-container": "#5b3200",
+                            "on-tertiary-fixed-variant": "#6a3b00",
+                            "on-primary-fixed-variant": "#004e5c",
+                            "tertiary-fixed-dim": "#ffb873",
+                            "on-error-container": "#ffdad6",
+                            "tertiary-fixed": "#ffdcbf",
+                            "secondary-container": "#6f00be",
+                            "outline": "#869397",
+                            "error-container": "#93000a",
+                            "inverse-primary": "#00687a",
+                            "surface-tint": "#4cd7f6",
+                            "on-secondary-fixed-variant": "#6900b3",
+                            "on-error": "#690005",
+                            "tertiary-container": "#e89337",
+                            "surface-container": "#1d2022",
+                            "secondary-fixed-dim": "#ddb7ff",
+                            "on-primary": "#003640",
+                            "primary-fixed-dim": "#4cd7f6",
+                            "surface": "#101415",
+                            "primary-container": "#06b6d4",
+                            "surface-container-high": "#272a2c",
+                            "primary": "#4cd7f6",
+                            "on-surface": "#e0e3e5",
+                            "on-secondary-container": "#d6a9ff",
+                            "inverse-on-surface": "#2d3133",
+                            "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "container-padding-sm": "16px",
+                            "container-padding-lg": "32px",
+                            "grid-gap": "2px",
+                            "unit": "4px",
+                            "section-gap": "24px",
+                            "touch-target": "44px"
+                    },
+                    "fontFamily": {
+                            "display-score": [
+                                    "Space Grotesk"
+                            ],
+                            "button-text": [
+                                    "Inter"
+                            ],
+                            "headline-md": [
+                                    "Space Grotesk"
+                            ],
+                            "body-md": [
+                                    "Inter"
+                            ],
+                            "headline-lg": [
+                                    "Space Grotesk"
+                            ],
+                            "body-lg": [
+                                    "Inter"
+                            ],
+                            "status-label": [
+                                    "Inter"
+                            ]
+                    },
+                    "fontSize": {
+                            "display-score": [
+                                    "48px",
+                                    {
+                                            "lineHeight": "48px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "button-text": [
+                                    "14px",
+                                    {
+                                            "lineHeight": "20px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "headline-md": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "24px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "headline-lg": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "40px",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "28px",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "status-label": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "16px",
+                                            "letterSpacing": "0.1em",
+                                            "fontWeight": "700"
+                                    }
+                            ]
+                    }
+            },
+                },
+        }
+    </script>
+<style>
+        .tetris-grid {
+            background-image: 
+                linear-gradient(to right, #334155 1px, transparent 1px),
+                linear-gradient(to bottom, #334155 1px, transparent 1px);
+            background-size: calc(100% / 10) calc(100% / 20);
+        }
+        
+        /* Tetromino Colors with subtle glow */
+        .tetromino-I { background-color: #06B6D4; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(6,182,212,0.3); }
+        .tetromino-J { background-color: #3B82F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(59,130,246,0.3); }
+        .tetromino-L { background-color: #F97316; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(249,115,22,0.3); }
+        .tetromino-O { background-color: #EAB308; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(234,179,8,0.3); }
+        .tetromino-S { background-color: #22C55E; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(34,197,94,0.3); }
+        .tetromino-T { background-color: #A855F7; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(168,85,247,0.3); }
+        .tetromino-Z { background-color: #EF4444; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 0 4px rgba(239,68,68,0.3); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden pt-16 pb-20 md:pb-0">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface border-b border-outline-variant flex justify-between items-center px-container-padding-sm lg:px-container-padding-lg h-16 w-full z-50">
+<div class="font-display-score text-headline-lg tracking-tighter text-primary dark:text-primary">
+            TETRIS SUPERVISOR
+        </div>
+<div class="flex items-center space-x-4">
+<button aria-label="pause" class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+</button>
+<button aria-label="help" class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 transition-transform hidden md:block">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button aria-label="settings" class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 transition-transform hidden md:block">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar from JSON (Hidden on Mobile) -->
+<nav class="h-full w-64 hidden lg:flex flex-col bg-surface-dim dark:bg-surface-dim border-r border-outline-variant fixed left-0 top-0 h-full pt-16 z-40">
+<div class="p-container-padding-sm border-b border-outline-variant">
+<h2 class="font-display-score text-headline-md text-primary">SUPERVISOR</h2>
+<p class="font-status-label text-status-label text-on-surface-variant">V 2.0.4</p>
+</div>
+<div class="flex-1 py-4 flex flex-col space-y-2">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all active:translate-x-1 duration-200 px-container-padding-sm py-3 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-button-text text-button-text">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all active:translate-x-1 duration-200 px-container-padding-sm py-3 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-button-text text-button-text">Global Ranks</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all active:translate-x-1 duration-200 px-container-padding-sm py-3 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+<span class="font-button-text text-button-text">Tournament</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all active:translate-x-1 duration-200 px-container-padding-sm py-3 flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+<span class="font-button-text text-button-text">Achievements</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all active:translate-x-1 duration-200 px-container-padding-sm py-3 flex items-center space-x-3 mt-auto border-t border-outline-variant pt-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-button-text text-button-text">Settings</span>
+</a>
+</div>
+<div class="p-container-padding-sm border-t border-outline-variant">
+<button class="w-full py-2 px-4 border border-primary text-primary hover:bg-primary/20 font-button-text text-button-text transition-colors">
+                UPGRADE PRO
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center lg:ml-64 relative p-container-padding-sm h-[calc(100vh-64px)] overflow-hidden">
+<!-- Game Dashboard Container -->
+<div class="flex flex-row items-start justify-center gap-container-padding-sm md:gap-container-padding-lg w-full max-w-5xl">
+<!-- Left Side: Hold Panel (Hidden on small mobile, shown side by side on larger) -->
+<div class="hidden sm:flex flex-col gap-unit w-24 md:w-32 items-end">
+<span class="font-status-label text-status-label text-primary">HOLD</span>
+<div class="bg-[#111827] border border-[#334155] rounded-DEFAULT p-2 w-full aspect-square flex items-center justify-center">
+<!-- Placeholder for Hold Piece (T shape) -->
+<div class="grid grid-cols-3 gap-[1px]">
+<div class="w-4 h-4 md:w-6 md:h-6"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-T"></div>
+<div class="w-4 h-4 md:w-6 md:h-6"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-T"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-T"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-T"></div>
+</div>
+</div>
+</div>
+<!-- Center: Game Matrix -->
+<div class="flex flex-col items-center">
+<!-- Mobile top status (visible only on small screens) -->
+<div class="flex justify-between w-full mb-4 sm:hidden px-4">
+<div class="flex flex-col">
+<span class="font-status-label text-status-label text-on-surface-variant">SCORE</span>
+<span class="font-headline-md text-headline-md text-primary">02450</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-status-label text-status-label text-on-surface-variant">LEVEL</span>
+<span class="font-headline-md text-headline-md text-secondary">04</span>
+</div>
+</div>
+<div class="bg-[#0F172A] border border-[#334155] tetris-grid w-[200px] h-[400px] sm:w-[260px] sm:h-[520px] md:w-[300px] md:h-[600px] relative rounded-DEFAULT overflow-hidden">
+<!-- Example active piece falling (L shape) -->
+<div class="absolute top-[20%] left-[40%] grid grid-cols-3 gap-[1px]">
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px]"></div>
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px]"></div>
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] tetromino-L"></div>
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] tetromino-L"></div>
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] tetromino-L"></div>
+<div class="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] md:w-[30px] md:h-[30px] tetromino-L"></div>
+</div>
+<!-- Example placed blocks at bottom -->
+<div class="absolute bottom-0 left-0 w-full flex">
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-I"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-I"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-I"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-I"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] bg-[#111827]"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-O"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-O"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] bg-[#111827]"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-Z"></div>
+<div class="w-[10%] h-[20px] sm:h-[26px] md:h-[30px] tetromino-Z"></div>
+</div>
+</div>
+</div>
+<!-- Right Side: Status Panels (Hidden on small mobile, shown side by side on larger) -->
+<div class="hidden sm:flex flex-col gap-section-gap w-32 md:w-48 items-start">
+<!-- NEXT Panel -->
+<div class="flex flex-col gap-unit w-full">
+<span class="font-status-label text-status-label text-primary">NEXT</span>
+<div class="bg-[#111827] border border-[#334155] rounded-DEFAULT p-2 w-24 aspect-square md:w-32 md:h-32 flex items-center justify-center mb-2">
+<!-- Next Piece (I shape) -->
+<div class="grid grid-cols-4 gap-[1px]">
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-I"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-I"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-I"></div>
+<div class="w-4 h-4 md:w-6 md:h-6 tetromino-I"></div>
+</div>
+</div>
+<div class="bg-[#111827] border border-[#334155] rounded-DEFAULT p-2 w-16 aspect-square md:w-20 md:h-20 flex items-center justify-center opacity-70">
+<!-- Next Next Piece (O shape) -->
+<div class="grid grid-cols-2 gap-[1px]">
+<div class="w-3 h-3 md:w-4 md:h-4 tetromino-O"></div>
+<div class="w-3 h-3 md:w-4 md:h-4 tetromino-O"></div>
+<div class="w-3 h-3 md:w-4 md:h-4 tetromino-O"></div>
+<div class="w-3 h-3 md:w-4 md:h-4 tetromino-O"></div>
+</div>
+</div>
+</div>
+<!-- SCORE Panel -->
+<div class="flex flex-col gap-unit w-full">
+<span class="font-status-label text-status-label text-on-surface-variant">SCORE</span>
+<span class="font-display-score text-headline-lg text-on-surface bg-[#111827] border border-[#334155] rounded-DEFAULT px-3 py-2">02450</span>
+</div>
+<!-- LEVEL Panel -->
+<div class="flex flex-col gap-unit w-full">
+<span class="font-status-label text-status-label text-on-surface-variant">LEVEL</span>
+<span class="font-display-score text-headline-lg text-secondary bg-[#111827] border border-[#334155] rounded-DEFAULT px-3 py-2">04</span>
+</div>
+<!-- LINES Panel -->
+<div class="flex flex-col gap-unit w-full">
+<span class="font-status-label text-status-label text-on-surface-variant">LINES</span>
+<span class="font-display-score text-headline-lg text-on-surface bg-[#111827] border border-[#334155] rounded-DEFAULT px-3 py-2">012</span>
+</div>
+</div>
+</div>
+<!-- Mobile Controls (Visible only on small screens) -->
+<div class="sm:hidden absolute bottom-24 left-0 w-full px-4 flex justify-between items-center h-32">
+<!-- D-Pad Left/Right/Down -->
+<div class="grid grid-cols-3 grid-rows-2 gap-2">
+<div class="col-start-1 row-start-2">
+<button class="w-[60px] h-[60px] bg-[#111827] border border-[#334155] rounded-full flex items-center justify-center active:bg-primary/20 active:border-primary transition-colors touch-target">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+</div>
+<div class="col-start-2 row-start-2">
+<button class="w-[60px] h-[60px] bg-[#111827] border border-[#334155] rounded-full flex items-center justify-center active:bg-primary/20 active:border-primary transition-colors touch-target">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_downward">arrow_downward</span>
+</button>
+</div>
+<div class="col-start-3 row-start-2">
+<button class="w-[60px] h-[60px] bg-[#111827] border border-[#334155] rounded-full flex items-center justify-center active:bg-primary/20 active:border-primary transition-colors touch-target">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons Rotate/Drop -->
+<div class="flex gap-4">
+<button class="w-[60px] h-[60px] bg-[#111827] border border-[#334155] rounded-full flex items-center justify-center active:bg-primary/20 active:border-primary transition-colors touch-target">
+<span class="material-symbols-outlined text-on-surface" data-icon="rotate_right">rotate_right</span>
+</button>
+<button class="w-[70px] h-[70px] bg-[#111827] border border-[#334155] rounded-full flex items-center justify-center active:bg-error/20 active:border-error transition-colors touch-target">
+<span class="material-symbols-outlined text-on-surface" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar from JSON (Visible on Mobile only) -->
+<!-- Note: Bottom nav implies a menu structure, but this is a gameplay screen. Following rule: "If the page intent is Linear/Transactional... Automatic Suppression" However, "PLAY" is in the nav. Assuming we are "in" the play tab but the prompt asks for the gameplay screen. Usually navs disappear during gameplay. Will render it hidden by default but present in DOM as requested by JSON shell rules, or just render it active for "PLAY". I will render it visible for mobile to follow JSON strictness, but in reality, a game would hide it. -->
+<nav class="md:hidden bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-2 pb-safe z-50">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl p-2 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;" data-icon="videogame_asset" data-weight="fill">videogame_asset</span>
+<span class="font-status-label text-status-label mt-1">PLAY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest active:scale-90 transition-all duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-status-label text-status-label mt-1">LEADERBOARD</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest active:scale-90 transition-all duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-status-label text-status-label mt-1">SHOP</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest active:scale-90 transition-all duration-150 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-status-label text-status-label mt-1">PROFILE</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris Supervisor - Game Over</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#2d1600",
+                      "secondary": "#ddb7ff",
+                      "surface-container-highest": "#323537",
+                      "on-background": "#e0e3e5",
+                      "primary-fixed": "#acedff",
+                      "surface-container-low": "#191c1e",
+                      "tertiary": "#ffb873",
+                      "surface-bright": "#363a3b",
+                      "surface-variant": "#323537",
+                      "on-primary-container": "#00424f",
+                      "on-surface-variant": "#bcc9cd",
+                      "surface-dim": "#101415",
+                      "background": "#101415",
+                      "secondary-fixed": "#f0dbff",
+                      "surface-container-lowest": "#0b0f10",
+                      "outline-variant": "#3d494c",
+                      "inverse-surface": "#e0e3e5",
+                      "on-secondary-fixed": "#2c0051",
+                      "on-secondary": "#490080",
+                      "on-primary-fixed": "#001f26",
+                      "on-tertiary": "#4b2800",
+                      "on-tertiary-container": "#5b3200",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "tertiary-fixed-dim": "#ffb873",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdcbf",
+                      "secondary-container": "#6f00be",
+                      "outline": "#869397",
+                      "error-container": "#93000a",
+                      "inverse-primary": "#00687a",
+                      "surface-tint": "#4cd7f6",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e89337",
+                      "surface-container": "#1d2022",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "on-primary": "#003640",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "surface": "#101415",
+                      "primary-container": "#06b6d4",
+                      "surface-container-high": "#272a2c",
+                      "primary": "#4cd7f6",
+                      "on-surface": "#e0e3e5",
+                      "on-secondary-container": "#d6a9ff",
+                      "inverse-on-surface": "#2d3133",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding-sm": "16px",
+                      "container-padding-lg": "32px",
+                      "grid-gap": "2px",
+                      "unit": "4px",
+                      "section-gap": "24px",
+                      "touch-target": "44px"
+              },
+              "fontFamily": {
+                      "display-score": [
+                              "Space Grotesk"
+                      ],
+                      "button-text": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Space Grotesk"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "status-label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-score": [
+                              "48px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "button-text": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "status-label": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .neon-red {
+            color: #F43F5E;
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.5), 0 0 20px rgba(244, 63, 94, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3) inset;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+            background-color: rgba(6, 182, 212, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-[#0F172A] text-on-surface font-body-md min-h-screen flex flex-col items-center justify-center p-4">
+<!-- Game Over Container -->
+<main class="w-full max-w-md flex flex-col items-center gap-section-gap">
+<!-- Header -->
+<div class="text-center">
+<h1 class="font-display-score text-display-score neon-red mb-2 uppercase tracking-widest">GAME OVER</h1>
+<!-- New High Score Badge -->
+<div class="inline-flex items-center gap-2 bg-primary/10 border border-primary text-primary px-3 py-1 rounded-full animate-pulse">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-status-label text-status-label">NEW HIGH SCORE!</span>
+</div>
+</div>
+<!-- Stats Panel -->
+<div class="w-full bg-[#111827] border border-outline-variant rounded-lg p-6 flex flex-col gap-4 neon-border relative overflow-hidden">
+<!-- Grid overlay faint -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Final Score -->
+<div class="flex flex-col items-center border-b border-outline-variant pb-4 relative z-10">
+<span class="font-status-label text-status-label text-on-surface-variant mb-1">FINAL SCORE</span>
+<span class="font-display-score text-display-score text-primary">145,200</span>
+</div>
+<!-- Secondary Stats -->
+<div class="grid grid-cols-2 gap-4 relative z-10">
+<div class="flex flex-col items-center p-3 bg-surface-dim rounded border border-outline-variant">
+<span class="font-status-label text-status-label text-on-surface-variant mb-1">LINES CLEARED</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">112</span>
+</div>
+<div class="flex flex-col items-center p-3 bg-surface-dim rounded border border-outline-variant">
+<span class="font-status-label text-status-label text-on-surface-variant mb-1">LEVEL REACHED</span>
+<span class="font-headline-lg text-headline-lg text-on-surface">11</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="w-full flex flex-col gap-3 mt-4">
+<button class="w-full h-touch-target flex items-center justify-center gap-2 border border-primary text-surface-tint font-button-text text-button-text rounded transition-all glow-button uppercase tracking-wide bg-transparent">
+<span class="material-symbols-outlined">replay</span>
+                PLAY AGAIN
+            </button>
+<button class="w-full h-touch-target flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface font-button-text text-button-text transition-colors uppercase tracking-wide">
+<span class="material-symbols-outlined">menu</span>
+                MAIN MENU
+            </button>
+</div>
+</main>
+</body></html>

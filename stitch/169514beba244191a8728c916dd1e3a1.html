@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetris Supervisor - Pause Overlay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#2d1600",
+                      "secondary": "#ddb7ff",
+                      "surface-container-highest": "#323537",
+                      "on-background": "#e0e3e5",
+                      "primary-fixed": "#acedff",
+                      "surface-container-low": "#191c1e",
+                      "tertiary": "#ffb873",
+                      "surface-bright": "#363a3b",
+                      "surface-variant": "#323537",
+                      "on-primary-container": "#00424f",
+                      "on-surface-variant": "#bcc9cd",
+                      "surface-dim": "#101415",
+                      "background": "#101415",
+                      "secondary-fixed": "#f0dbff",
+                      "surface-container-lowest": "#0b0f10",
+                      "outline-variant": "#3d494c",
+                      "inverse-surface": "#e0e3e5",
+                      "on-secondary-fixed": "#2c0051",
+                      "on-secondary": "#490080",
+                      "on-primary-fixed": "#001f26",
+                      "on-tertiary": "#4b2800",
+                      "on-tertiary-container": "#5b3200",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "tertiary-fixed-dim": "#ffb873",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdcbf",
+                      "secondary-container": "#6f00be",
+                      "outline": "#869397",
+                      "error-container": "#93000a",
+                      "inverse-primary": "#00687a",
+                      "surface-tint": "#4cd7f6",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e89337",
+                      "surface-container": "#1d2022",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "on-primary": "#003640",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "surface": "#101415",
+                      "primary-container": "#06b6d4",
+                      "surface-container-high": "#272a2c",
+                      "primary": "#4cd7f6",
+                      "on-surface": "#e0e3e5",
+                      "on-secondary-container": "#d6a9ff",
+                      "inverse-on-surface": "#2d3133",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding-sm": "16px",
+                      "container-padding-lg": "32px",
+                      "grid-gap": "2px",
+                      "unit": "4px",
+                      "section-gap": "24px",
+                      "touch-target": "44px"
+              },
+              "fontFamily": {
+                      "display-score": [
+                              "Space Grotesk"
+                      ],
+                      "button-text": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Space Grotesk"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "status-label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-score": [
+                              "48px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "button-text": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "status-label": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden flex items-center justify-center font-body-md antialiased relative">
+<!-- Mock Background Game State (Behind Blur) -->
+<div class="absolute inset-0 grid grid-cols-10 grid-rows-20 gap-grid-gap p-8 opacity-20 pointer-events-none" style="max-width: 400px; margin: auto;">
+<!-- Generating some random blocks to simulate game state -->
+<div class="bg-primary/20 col-start-4 row-start-15 col-span-3 h-8 border border-primary/50"></div>
+<div class="bg-primary/20 col-start-5 row-start-14 col-span-1 h-8 border border-primary/50"></div>
+<div class="bg-tertiary/20 col-start-7 row-start-15 col-span-2 h-8 border border-tertiary/50"></div>
+<div class="bg-tertiary/20 col-start-7 row-start-14 col-span-2 h-8 border border-tertiary/50"></div>
+<div class="bg-secondary/20 col-start-2 row-start-15 col-span-2 h-8 border border-secondary/50"></div>
+<div class="bg-secondary/20 col-start-2 row-start-16 col-span-2 h-8 border border-secondary/50"></div>
+</div>
+<!-- Pause Overlay Canvas -->
+<div class="absolute inset-0 bg-[#0F172A]/80 backdrop-blur-sm z-50 flex items-center justify-center p-container-padding-sm md:p-container-padding-lg">
+<!-- Modal Container -->
+<div class="bg-[#111827] border border-[#334155] p-8 md:p-12 w-full max-w-md flex flex-col items-center gap-section-gap relative overflow-hidden shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+<!-- Corner Accents -->
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary"></div>
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-primary"></div>
+<div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-primary"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary"></div>
+<!-- Header -->
+<div class="text-center flex flex-col gap-2 w-full">
+<span class="material-symbols-outlined text-primary text-[48px] filled-icon mb-2">pause_circle</span>
+<h1 class="font-display-score text-display-score text-on-surface tracking-tighter uppercase drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]">GAME PAUSED</h1>
+<p class="font-status-label text-status-label text-on-surface-variant uppercase tracking-[0.2em] mt-2">Current Score: 045920</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-4 w-full mt-4">
+<!-- Primary Action: Resume -->
+<button class="group relative w-full h-[56px] bg-transparent border border-primary text-[#F8FAFC] font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-3 overflow-hidden transition-all hover:border-primary-container focus:border-primary-container focus:outline-none">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-20 group-active:opacity-30 transition-opacity"></div>
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary-container transition-colors">play_arrow</span>
+<span class="relative z-10 group-hover:text-primary-container transition-colors">RESUME</span>
+<!-- Inner Glow on Hover -->
+<div class="absolute inset-0 shadow-[inset_0_0_10px_rgba(6,182,212,0.0)] group-hover:shadow-[inset_0_0_10px_rgba(6,182,212,0.5)] transition-shadow pointer-events-none"></div>
+</button>
+<!-- Secondary Action: Restart -->
+<button class="group w-full h-[56px] bg-transparent text-[#F8FAFC]/60 border border-transparent hover:border-[#334155] hover:text-[#F8FAFC] font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-3 transition-all focus:outline-none">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+<span>RESTART</span>
+</button>
+<!-- Tertiary Action: Quit -->
+<button class="group w-full h-[56px] bg-transparent text-[#F8FAFC]/60 border border-transparent hover:border-error-container hover:text-error hover:bg-error-container/10 font-button-text text-button-text uppercase tracking-wider flex items-center justify-center gap-3 transition-all focus:outline-none mt-2">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>QUIT TO MENU</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
