@@ -1,0 +1,207 @@
+[
+  {
+    "screenId": "2474528e42704c768241e23c2283a9f5",
+    "title": "Game Over",
+    "componentName": "GameOver",
+    "file": "src/screens/GameOver.tsx",
+    "buttons": 2,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "play-again-1",
+        "kind": "button",
+        "label": "PLAY AGAIN",
+        "index": 0
+      },
+      {
+        "id": "main-menu-2",
+        "kind": "button",
+        "label": "MAIN MENU",
+        "index": 1
+      }
+    ]
+  },
+  {
+    "screenId": "169514beba244191a8728c916dd1e3a1",
+    "title": "Pause Overlay",
+    "componentName": "PauseOverlay",
+    "file": "src/screens/PauseOverlay.tsx",
+    "buttons": 3,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "resume-1",
+        "kind": "button",
+        "label": "RESUME",
+        "index": 0
+      },
+      {
+        "id": "restart-2",
+        "kind": "button",
+        "label": "RESTART",
+        "index": 1
+      },
+      {
+        "id": "quit-to-menu-3",
+        "kind": "button",
+        "label": "QUIT TO MENU",
+        "index": 2
+      }
+    ]
+  },
+  {
+    "screenId": "cd2b18dfd1334fe393316a94c8c26abf",
+    "title": "Main Menu",
+    "componentName": "MainMenu",
+    "file": "src/screens/MainMenu.tsx",
+    "buttons": 10,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      },
+      {
+        "id": "button-2-2",
+        "kind": "button",
+        "label": "Button 2",
+        "index": 1
+      },
+      {
+        "id": "button-3-3",
+        "kind": "button",
+        "label": "Button 3",
+        "index": 2
+      },
+      {
+        "id": "start-game-4",
+        "kind": "button",
+        "label": "START GAME",
+        "index": 3
+      },
+      {
+        "id": "high-scores-5",
+        "kind": "button",
+        "label": "HIGH SCORES",
+        "index": 4
+      },
+      {
+        "id": "controls-and-help-6",
+        "kind": "button",
+        "label": "CONTROLS and HELP",
+        "index": 5
+      },
+      {
+        "id": "play-7",
+        "kind": "button",
+        "label": "PLAY",
+        "index": 6
+      },
+      {
+        "id": "leaderboard-8",
+        "kind": "button",
+        "label": "LEADERBOARD",
+        "index": 7
+      },
+      {
+        "id": "shop-9",
+        "kind": "button",
+        "label": "SHOP",
+        "index": 8
+      },
+      {
+        "id": "profile-10",
+        "kind": "button",
+        "label": "PROFILE",
+        "index": 9
+      }
+    ]
+  },
+  {
+    "screenId": "cb4f2799f8ab4b4794d07d1036264853",
+    "title": "Controls Help",
+    "componentName": "ControlsHelp",
+    "file": "src/screens/ControlsHelp.tsx",
+    "buttons": 1,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      }
+    ]
+  },
+  {
+    "screenId": "5daafbbcb3274ad794ee9cc3acea8a41",
+    "title": "Game Board",
+    "componentName": "GameBoard",
+    "file": "src/screens/GameBoard.tsx",
+    "buttons": 9,
+    "inputs": 0,
+    "links": 9,
+    "actions": [
+      {
+        "id": "button-1-1",
+        "kind": "button",
+        "label": "Button 1",
+        "index": 0
+      },
+      {
+        "id": "button-2-2",
+        "kind": "button",
+        "label": "Button 2",
+        "index": 1
+      },
+      {
+        "id": "button-3-3",
+        "kind": "button",
+        "label": "Button 3",
+        "index": 2
+      },
+      {
+        "id": "upgrade-pro-4",
+        "kind": "button",
+        "label": "UPGRADE PRO",
+        "index": 3
+      },
+      {
+        "id": "button-5-5",
+        "kind": "button",
+        "label": "Button 5",
+        "index": 4
+      },
+      {
+        "id": "button-6-6",
+        "kind": "button",
+        "label": "Button 6",
+        "index": 5
+      },
+      {
+        "id": "button-7-7",
+        "kind": "button",
+        "label": "Button 7",
+        "index": 6
+      },
+      {
+        "id": "button-8-8",
+        "kind": "button",
+        "label": "Button 8",
+        "index": 7
+      },
+      {
+        "id": "button-9-9",
+        "kind": "button",
+        "label": "Button 9",
+        "index": 8
+      }
+    ]
+  }
+]
