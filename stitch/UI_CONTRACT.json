@@ -1,0 +1,436 @@
+[
+  {
+    "screenId": "2474528e42704c768241e23c2283a9f5",
+    "screenTitle": "Game Over",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "PLAY AGAIN",
+        "line": 208
+      },
+      {
+        "type": "button",
+        "label": "MAIN",
+        "line": 212
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "PLAY AGAIN",
+        "line": 208
+      },
+      {
+        "type": "button",
+        "label": "MAIN",
+        "line": 212
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 2,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "169514beba244191a8728c916dd1e3a1",
+    "screenTitle": "Pause Overlay",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "RESUME",
+        "line": 197
+      },
+      {
+        "type": "button",
+        "label": "RESTART",
+        "line": 205
+      },
+      {
+        "type": "button",
+        "label": "QUIT TO MENU",
+        "line": 210
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "RESUME",
+        "line": 197
+      },
+      {
+        "type": "button",
+        "label": "RESTART",
+        "line": 205
+      },
+      {
+        "type": "button",
+        "label": "QUIT TO MENU",
+        "line": 210
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 3,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "cd2b18dfd1334fe393316a94c8c26abf",
+    "screenTitle": "Main Menu",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Pause",
+        "line": 197
+      },
+      {
+        "type": "button",
+        "label": "Help",
+        "line": 200
+      },
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 203
+      },
+      {
+        "type": "button",
+        "label": "START GAME",
+        "line": 220
+      },
+      {
+        "type": "button",
+        "label": "HIGH SCORES",
+        "line": 230
+      },
+      {
+        "type": "button",
+        "label": "CONTROLS &amp; HELP",
+        "line": 235
+      },
+      {
+        "type": "button",
+        "label": "PLAY",
+        "line": 249
+      },
+      {
+        "type": "button",
+        "label": "leaderboard",
+        "line": 253
+      },
+      {
+        "type": "button",
+        "label": "SHOP",
+        "line": 257
+      },
+      {
+        "type": "button",
+        "label": "PROFILE",
+        "line": 261
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Pause",
+        "line": 197
+      },
+      {
+        "type": "button",
+        "label": "Help",
+        "line": 200
+      },
+      {
+        "type": "button",
+        "label": "Settings",
+        "line": 203
+      },
+      {
+        "type": "button",
+        "label": "START GAME",
+        "line": 220
+      },
+      {
+        "type": "button",
+        "label": "HIGH SCORES",
+        "line": 230
+      },
+      {
+        "type": "button",
+        "label": "CONTROLS &amp; HELP",
+        "line": 235
+      },
+      {
+        "type": "button",
+        "label": "PLAY",
+        "line": 249
+      },
+      {
+        "type": "button",
+        "label": "leaderboard",
+        "line": 253
+      },
+      {
+        "type": "button",
+        "label": "SHOP",
+        "line": 257
+      },
+      {
+        "type": "button",
+        "label": "PROFILE",
+        "line": 261
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 10,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "cb4f2799f8ab4b4794d07d1036264853",
+    "screenTitle": "Controls Help",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "Go Back",
+        "line": 179
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "Go Back",
+        "line": 179
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 1,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "5daafbbcb3274ad794ee9cc3acea8a41",
+    "screenTitle": "Game Board",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 202
+      },
+      {
+        "type": "link",
+        "label": "Global Ranks",
+        "href": "#",
+        "line": 206
+      },
+      {
+        "type": "link",
+        "label": "Tournament",
+        "href": "#",
+        "line": 210
+      },
+      {
+        "type": "link",
+        "label": "Achievements",
+        "href": "#",
+        "line": 214
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 218
+      },
+      {
+        "type": "link",
+        "label": "PLAY",
+        "href": "#",
+        "line": 361
+      },
+      {
+        "type": "link",
+        "label": "leaderboard",
+        "href": "#",
+        "line": 365
+      },
+      {
+        "type": "link",
+        "label": "SHOP",
+        "href": "#",
+        "line": 369
+      },
+      {
+        "type": "link",
+        "label": "PROFILE",
+        "href": "#",
+        "line": 373
+      },
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 184
+      },
+      {
+        "type": "button",
+        "label": "help",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 190
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 224
+      },
+      {
+        "type": "button",
+        "label": "arrow_back",
+        "line": 332
+      },
+      {
+        "type": "button",
+        "label": "arrow_downward",
+        "line": 337
+      },
+      {
+        "type": "button",
+        "label": "arrow_forward",
+        "line": 342
+      },
+      {
+        "type": "button",
+        "label": "rotate_right",
+        "line": 349
+      },
+      {
+        "type": "button",
+        "label": "download",
+        "line": 352
+      }
+    ],
+    "navigation": [
+      {
+        "type": "link",
+        "label": "dashboard",
+        "href": "#",
+        "line": 202
+      },
+      {
+        "type": "link",
+        "label": "Global Ranks",
+        "href": "#",
+        "line": 206
+      },
+      {
+        "type": "link",
+        "label": "Tournament",
+        "href": "#",
+        "line": 210
+      },
+      {
+        "type": "link",
+        "label": "Achievements",
+        "href": "#",
+        "line": 214
+      },
+      {
+        "type": "link",
+        "label": "settings",
+        "href": "#",
+        "line": 218
+      },
+      {
+        "type": "link",
+        "label": "PLAY",
+        "href": "#",
+        "line": 361
+      },
+      {
+        "type": "link",
+        "label": "leaderboard",
+        "href": "#",
+        "line": 365
+      },
+      {
+        "type": "link",
+        "label": "SHOP",
+        "href": "#",
+        "line": 369
+      },
+      {
+        "type": "link",
+        "label": "PROFILE",
+        "href": "#",
+        "line": 373
+      }
+    ],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "pause",
+        "line": 184
+      },
+      {
+        "type": "button",
+        "label": "help",
+        "line": 187
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 190
+      },
+      {
+        "type": "button",
+        "label": "UPGRADE PRO",
+        "line": 224
+      },
+      {
+        "type": "button",
+        "label": "arrow_back",
+        "line": 332
+      },
+      {
+        "type": "button",
+        "label": "arrow_downward",
+        "line": 337
+      },
+      {
+        "type": "button",
+        "label": "arrow_forward",
+        "line": 342
+      },
+      {
+        "type": "button",
+        "label": "rotate_right",
+        "line": 349
+      },
+      {
+        "type": "button",
+        "label": "download",
+        "line": 352
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 18,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
